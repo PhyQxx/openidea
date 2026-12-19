@@ -4318,6 +4318,10 @@ export type AgentCapabilities_Deserialize = {
 	contextUsage?: boolean,
 	/**  The live session can report account usage without sending a prompt. */
 	usageLimits?: boolean,
+	/**  Audio in messages (`promptCapabilities.audio`). */
+	audio?: boolean,
+	/**  Native document attachments (e.g. PDF document blocks or document blobs). */
+	documents?: boolean,
 };
 
 /**
@@ -4339,6 +4343,10 @@ export type AgentCapabilities_Serialize = {
 	contextUsage: boolean,
 	/**  The live session can report account usage without sending a prompt. */
 	usageLimits?: boolean,
+	/**  Audio in messages (`promptCapabilities.audio`). */
+	audio?: boolean,
+	/**  Native document attachments (e.g. PDF document blocks or document blobs). */
+	documents?: boolean,
 };
 
 /**
