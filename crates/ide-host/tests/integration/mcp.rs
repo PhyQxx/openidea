@@ -4749,3 +4749,19 @@ async fn workspace_roots_hint_is_softened_for_single_root_and_reports_attachment
     ide_host::ops::project::attach_workspace(&h.host, "main", &attached).unwrap();
     assert!(registry.has_attached_projects(&h.root));
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn automation_tools_are_gated_by_session_context_in_tools_list() {
+    let h = Harness::new();
+    h.trust().await;
+    let registry = Registry::new(h.host.clone());
+
+    // External (non-automation) clients do not see `schedule_next_run` in tools/list,
+    // while `list_automations` / `save_automation` / `control_automation` remain available.
+    let external_tools = registry.tools_for_session(&h.root, None).unwrap();
+    assert!(!external_tools.iter().any(|t| t.name == "schedule_next_run"));
+    assert!(external_tools.iter().any(|t| t.name == "list_automations"));
+    assert!(external_tools.iter().any(|t| t.name == "save_automation"));
+    assert!(external_tools.iter().any(|t| t.name == "control_automation"));
+    assert!(!registry.tools_without_project().iter().any(|t| t.name == "schedule_next_run"));
+}
